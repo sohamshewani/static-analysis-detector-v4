@@ -1,0 +1,18 @@
+import unittest
+from src.main.java.com.example.staticanalysisdetector.Analyzer import Analyzer
+from src.main.java.com.example.staticanalysisdetector.ReportGenerator import ReportGenerator
+from src.main.java.com.example.staticanalysisdetector.config.Config import Config
+
+class TestRunner(unittest.TestCase):
+    def test_analyze_code(self):
+        analyzer = Analyzer()
+        config = Config()
+        report_generator = ReportGenerator()
+        # Assuming some sample code path
+        sample_code_path = 'path/to/sample/code.java'
+        analysis_result = analyzer.analyze(sample_code_path, config)
+        report = report_generator.generate_report(analysis_result)
+        self.assertIsNotNone(report)
+
+if __name__ == '__main__':
+    unittest.main()
